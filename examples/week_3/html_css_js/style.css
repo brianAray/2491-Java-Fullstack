@@ -1,0 +1,24 @@
+ul, p {
+    color: red;
+    font-weight: bolder;
+    width: 100px;
+    margin: 10px;
+    border: darkblue dashed;
+    padding: 20px;
+}
+
+/* *{
+    background: #A40000;
+background: -moz-linear-gradient(left, #A40000 0%, #2388CB 50%, #144E75 100%);
+background: -webkit-linear-gradient(left, #A40000 0%, #2388CB 50%, #144E75 100%);
+background: linear-gradient(to right, #A40000 0%, #2388CB 50%, #144E75 100%);
+} */
+
+.list_item {
+    background-color: blueviolet;
+    color: yellow
+}
+
+#unique {
+    background-color: cadetblue;
+}
