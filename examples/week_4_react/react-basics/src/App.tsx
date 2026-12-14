@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import './App.css'
 import ComponentOne from './components/ComponentOne/ComponentOne'
 import EventsDemo from './components/EventsDemo/EventsDemo'
@@ -8,6 +8,9 @@ import { Route, Routes } from 'react-router-dom'
 import NavbarDemo from './components/NavbarDemo/NavbarDemo'
 import HooksDemo from './components/HooksDemo/HooksDemo'
 import PokemonDemo from './components/PokemonDemo/PokemonDemo'
+import Dashboard from './components/useContextDemo/Dashboard'
+import { DashboardContext } from './components/useContextDemo/context'
+import axios from 'axios'
 
 // What is JSX?
 // Javascript XML
@@ -19,7 +22,32 @@ import PokemonDemo from './components/PokemonDemo/PokemonDemo'
 // Two types
 // Functional and Class Components
 
+export interface User {
+    isSubscribed: boolean;
+    name: string;
+}
+
 function App() {
+    const [user] = useState<User>({
+        isSubscribed: true,
+        name: 'User'
+    })
+
+
+    useEffect(() => {
+      let data = JSON.stringify({
+          title: 'foo',
+          body: 'bar',
+          userId: 1,
+        })
+      axios.post('https://jsonplaceholder.typicode.com/posts', data)
+        .then((response) => {
+          console.log(response)
+        })
+        .catch((error) => {
+          console.error(error);
+        })
+    },[])
   return (
     <>
       Hello React
@@ -27,7 +55,11 @@ function App() {
       <EventsDemo/>
       <ListDemo/>
       <ParentComponent/> */}
+
       <NavbarDemo/>
+      <DashboardContext.Provider value = {user}>
+        <Dashboard/>
+      </DashboardContext.Provider>
       <Routes>
         <Route path="/" element={<ComponentOne/>}></Route>
         <Route path="/events" element={<EventsDemo/>}></Route>
